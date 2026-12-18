@@ -1,0 +1,54 @@
+{
+  "spec": "UNArtDesign 1.1",
+  "reference": "0.1",
+  "initial": "system",
+  "followSystem": {
+    "dark": "annular-eclipse",
+    "light": "midnight-sun"
+  },
+  "unknownScheme": "previous-daily-or-annular-eclipse",
+  "themes": {
+    "annular-eclipse": {
+      "label": "金環蝕",
+      "ui": {
+        "surface": "#0b1020",
+        "text": "#fff6e7",
+        "secondary": "#c1c5db",
+        "boundary": "#8994b5",
+        "primary": "#ffcf39",
+        "onPrimary": "#0b1020",
+        "focus": "#c5acff",
+        "gold": "#ffcf39"
+      },
+      "diagramProposal": {
+        "thread": "#acdf86",
+        "ownership": "#f3ad72",
+        "mutability": "#ffcf39",
+        "type": "#8ebdff",
+        "access": "#ff909f",
+        "container": "#69dfed"
+      }
+    },
+    "midnight-sun": {
+      "label": "白夜",
+      "ui": {
+        "surface": "#fff5e4",
+        "text": "#161b33",
+        "secondary": "#53506a",
+        "boundary": "#877391",
+        "primary": "#161b33",
+        "onPrimary": "#fff5e4",
+        "focus": "#684491",
+        "gold": "#ffd339"
+      },
+      "diagramProposal": {
+        "thread": "#306120",
+        "ownership": "#864308",
+        "mutability": "#745100",
+        "type": "#244f9a",
+        "access": "#a52645",
+        "container": "#00606d"
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+[package]
+name = "rmccs-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "Core Rust 1.100.1 Memory Container Cheat-sheet scene graph, UNArtDesign 1.1 palettes, 9-language i18n, SVG & PPTX renderers."
+
+[dependencies]
+
+[lints]
+workspace = true

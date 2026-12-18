@@ -1,0 +1,3 @@
+hard_tabs = true
+max_width = 140
+newline_style = "Unix"

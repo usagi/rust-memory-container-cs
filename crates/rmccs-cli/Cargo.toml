@@ -1,0 +1,16 @@
+[package]
+name = "rmccs-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "Static SVG, PPTX, and GitHub Pages asset generator for Rust Memory Container Cheat-sheet."
+
+[dependencies]
+rmccs-core = { path = "../rmccs-core" }
+
+[lints]
+workspace = true

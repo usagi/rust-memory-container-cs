@@ -1,0 +1,20 @@
+[package]
+name = "rmccs-wasm"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "Lazy-loaded WebAssembly SVG, memory-validated raster bridge, and DrawingML PPTX exporter."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+rmccs-core = { path = "../rmccs-core" }
+wasm-bindgen = "0.2.130"
+
+[lints]
+workspace = true

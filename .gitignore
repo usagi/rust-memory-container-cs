@@ -1,3 +1,4 @@
-~$*.pptx
-.tmp
-rust-memory-container-cs.png
+/target
+/site/pkg
+/site/assets/svg
+/site/assets/data.json

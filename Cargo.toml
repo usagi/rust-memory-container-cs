@@ -1,0 +1,20 @@
+[workspace]
+members = ["crates/rmccs-core", "crates/rmccs-cli", "crates/rmccs-wasm"]
+resolver = "2"
+
+[workspace.package]
+version = "1.100.1"
+edition = "2024"
+rust-version = "1.100.1"
+authors = ["USAGI.NETWORK / Usagi Ito <the@usagi.network>"]
+license = "MIT"
+repository = "https://github.com/usagi/rust-memory-container-cs"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"

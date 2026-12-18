@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+    tags: ["*"]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    name: Format, Clippy (native + wasm32), Test & SVG Verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+          targets: wasm32-unknown-unknown
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+      - name: Clippy (workspace, pedantic)
+        run: cargo clippy --all-targets -- -D warnings -D clippy::pedantic
+      - name: Clippy (wasm32-unknown-unknown, pedantic)
+        run: cargo clippy --target wasm32-unknown-unknown -p rmccs-wasm -- -D warnings -D clippy::pedantic
+      - name: Run unit tests (WCAG contrast, 9-lang parity, geometry & PPTX)
+        run: cargo test --workspace
+      - name: Verify committed root SVGs are up to date
+        run: |
+          cargo run -p rmccs-cli
+          git diff --exit-code -- "*.svg"

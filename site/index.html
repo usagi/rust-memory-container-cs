@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en" data-un-theme="annular-eclipse" data-print-mode="color">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Rust Memory Container Cheat-sheet (Rust 1.100.1)</title>
+	<meta name="description" content="Interactive SVG & WASM export studio for the Rust 1.100.1 Memory Container Cheat-sheet — Ownership, Smart Pointers, Interior Mutability & Concurrency.">
+	<link rel="stylesheet" href="./styles.css">
+	<script>
+		// Synchronous zero-FOUC theme bootstrap: honors non-destructive ?theme= URL override first, then stored preference (never overwrites storage)
+		(function () {
+			var KEY = "un.rmccs.ui-theme";
+			var VALID = {
+				"system": 1,
+				"annular-eclipse": 1,
+				"midnight-sun": 1,
+				"the-first-dark": 1,
+				"the-first-light": 1,
+				"lunar-eclipse": 1
+			};
+			var urlTheme;
+			try {
+				var q = new URLSearchParams(window.location.search).get("theme");
+				if (q === "dark") q = "annular-eclipse";
+				if (q === "light") q = "midnight-sun";
+				if (q && VALID[q] && q !== "lunar-eclipse") urlTheme = q;
+			} catch (_) {}
+
+			var stored;
+			if (!urlTheme) {
+				try {
+					var raw = window.localStorage.getItem(KEY);
+					stored = raw === null ? undefined : raw;
+				} catch (_) {
+					stored = undefined;
+				}
+			}
+			var pref = urlTheme || ((stored !== undefined && VALID[stored]) ? stored : "system");
+			var resolved = pref;
+			if (pref === "system") {
+				var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+				var light = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+				resolved = dark === light ? "annular-eclipse" : (light ? "midnight-sun" : "annular-eclipse");
+			}
+			document.documentElement.setAttribute("data-un-theme", resolved);
+		})();
+	</script>
+</head>
+<body>
+	<div class="app-root">
+		<header class="chrome-bar">
+			<div class="brand-lockup">
+				<span class="brand-mark" aria-hidden="true">✦</span>
+				<span class="brand-name">USAGI.NETWORK</span>
+				<span class="brand-sep" aria-hidden="true">/</span>
+				<span class="brand-slug">rust-memory-container-cs</span>
+				<span class="brand-tag">1.100.1</span>
+			</div>
+
+			<nav class="chrome-actions" aria-label="Toolbar">
+				<!-- 1. Unified Color Theme Menu -->
+				<div class="menu-anchor">
+					<button type="button" class="ghost-pill" id="btn-theme-menu" aria-haspopup="true" aria-expanded="false" aria-controls="popover-theme">
+						<span class="swatch-dot" id="active-theme-swatch" aria-hidden="true"></span>
+						<span id="active-theme-label">System</span>
+						<svg class="icon-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.5L8 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+					</button>
+					<div class="popover menu-list" id="popover-theme" role="menu" aria-label="Theme" hidden>
+						<button type="button" class="menu-item" role="menuitemradio" data-theme-choice="system" aria-checked="true">
+							<span class="swatch-dot swatch-system" aria-hidden="true"></span>
+							<span class="menu-item-text" id="opt-theme-system">System</span>
+							<span class="menu-check" aria-hidden="true">✓</span>
+						</button>
+						<div class="menu-divider" role="separator"></div>
+						<button type="button" class="menu-item" role="menuitemradio" data-theme-choice="annular-eclipse" aria-checked="false">
+							<span class="swatch-dot swatch-annular" aria-hidden="true"></span>
+							<span class="menu-item-text" id="opt-theme-annular">Annular Eclipse (Dark)</span>
+							<span class="menu-check" aria-hidden="true"></span>
+						</button>
+						<button type="button" class="menu-item" role="menuitemradio" data-theme-choice="midnight-sun" aria-checked="false">
+							<span class="swatch-dot swatch-midnight" aria-hidden="true"></span>
+							<span class="menu-item-text" id="opt-theme-midnight">Midnight Sun (Light)</span>
+							<span class="menu-check" aria-hidden="true"></span>
+						</button>
+						<div class="menu-divider" role="separator"></div>
+						<button type="button" class="menu-item" role="menuitemradio" data-theme-choice="the-first-dark" aria-checked="false">
+							<span class="swatch-dot swatch-first-dark" aria-hidden="true"></span>
+							<span class="menu-item-text">The First (Dark)</span>
+							<span class="menu-check" aria-hidden="true"></span>
+						</button>
+						<button type="button" class="menu-item" role="menuitemradio" data-theme-choice="the-first-light" aria-checked="false">
+							<span class="swatch-dot swatch-first-light" aria-hidden="true"></span>
+							<span class="menu-item-text">The First (Light)</span>
+							<span class="menu-check" aria-hidden="true"></span>
+						</button>
+					</div>
+				</div>
+
+				<!-- 2. Unified Language Menu -->
+				<div class="menu-anchor">
+					<button type="button" class="ghost-pill" id="btn-lang-menu" aria-haspopup="true" aria-expanded="false" aria-controls="popover-lang">
+						<svg class="icon-15" viewBox="0 0 16 16" aria-hidden="true">
+							<circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.35"/>
+							<ellipse cx="8" cy="8" rx="2.7" ry="6.25" fill="none" stroke="currentColor" stroke-width="1.25"/>
+							<path d="M2 8h12" fill="none" stroke="currentColor" stroke-width="1.25"/>
+						</svg>
+						<span id="active-lang-label">English</span>
+						<svg class="icon-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.5L8 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+					</button>
+					<div class="popover menu-list lang-list" id="popover-lang" role="menu" aria-label="Language" hidden>
+						<button type="button" class="menu-item" role="menuitemradio" data-lang-choice="en" aria-checked="true"><span class="menu-item-text">English</span><span class="menu-check" aria-hidden="true">✓</span></button>
+						<button type="button" class="menu-item" role="menuitemradio" data-lang-choice="ja" aria-checked="false"><span class="menu-item-text">日本語</span><span class="menu-check" aria-hidden="true"></span></button>
+						<button type="button" class="menu-item" role="menuitemradio" data-lang-choice="zh-CN" aria-checked="false"><span class="menu-item-text">简体中文</span><span class="menu-check" aria-hidden="true"></span></button>
+						<button type="button" class="menu-item" role="menuitemradio" data-lang-choice="zh-TW" aria-checked="false"><span class="menu-item-text">繁體中文</span><span class="menu-check" aria-hidden="true"></span></button>
+						<button type="button" class="menu-item" role="menuitemradio" data-lang-choice="ko" aria-checked="false"><span class="menu-item-text">한국어</span><span class="menu-check" aria-hidden="true"></span></button>
+						<button type="button" class="menu-item" role="menuitemradio" data-lang-choice="de" aria-checked="false"><span class="menu-item-text">Deutsch</span><span class="menu-check" aria-hidden="true"></span></button>
+						<button type="button" class="menu-item" role="menuitemradio" data-lang-choice="fr" aria-checked="false"><span class="menu-item-text">Français</span><span class="menu-check" aria-hidden="true"></span></button>
+						<button type="button" class="menu-item" role="menuitemradio" data-lang-choice="es" aria-checked="false"><span class="menu-item-text">Español</span><span class="menu-check" aria-hidden="true"></span></button>
+						<button type="button" class="menu-item" role="menuitemradio" data-lang-choice="pt-BR" aria-checked="false"><span class="menu-item-text">Português (BR)</span><span class="menu-check" aria-hidden="true"></span></button>
+					</div>
+				</div>
+
+				<!-- 3. Single Primary CTA: Export Popover -->
+				<div class="menu-anchor">
+					<button type="button" class="primary-pill" id="btn-export-menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="popover-export">
+						<svg class="icon-15" viewBox="0 0 16 16" aria-hidden="true">
+							<path d="M8 2.25v7.5m0 0L5.25 7M8 9.75L10.75 7M2.75 11.75v1.5h10.5v-1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+						</svg>
+						<span id="lbl-export-trigger">Export / Print</span>
+						<svg class="icon-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.5L8 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+					</button>
+
+					<div class="popover export-sheet" id="popover-export" role="dialog" aria-labelledby="lbl-export-trigger" hidden>
+						<div class="export-field">
+							<span class="field-caption" id="lbl-format">Format</span>
+							<div class="pill-track" role="radiogroup" aria-labelledby="lbl-format">
+								<button type="button" class="track-pill" role="radio" data-fmt="png" aria-checked="true">PNG</button>
+								<button type="button" class="track-pill" role="radio" data-fmt="svg" aria-checked="false">SVG</button>
+								<button type="button" class="track-pill" role="radio" data-fmt="webp" id="pill-webp" aria-checked="false">WebP</button>
+								<button type="button" class="track-pill" role="radio" data-fmt="jpeg" aria-checked="false">JPG</button>
+								<button type="button" class="track-pill" role="radio" data-fmt="pptx" aria-checked="false">PPTX</button>
+							</div>
+						</div>
+
+						<div class="export-field" id="resolution-block">
+							<span class="field-caption" id="lbl-resolution">Resolution</span>
+							<div class="pill-track" role="radiogroup" aria-labelledby="lbl-resolution">
+								<button type="button" class="track-pill" role="radio" data-preset="1280x720" aria-checked="false">HD</button>
+								<button type="button" class="track-pill" role="radio" data-preset="1920x1080" aria-checked="true">FHD</button>
+								<button type="button" class="track-pill" role="radio" data-preset="2560x1440" aria-checked="false">WQHD</button>
+								<button type="button" class="track-pill" role="radio" data-preset="3840x2160" aria-checked="false">4K</button>
+								<button type="button" class="track-pill" role="radio" data-preset="custom" id="pill-custom-size" aria-checked="false">Custom</button>
+							</div>
+
+							<div class="custom-dims" id="custom-dims-row" hidden>
+								<input type="number" class="dim-input" id="input-width" min="64" max="16384" step="1" value="1920" aria-label="Width">
+								<span class="dim-sep" aria-hidden="true">×</span>
+								<input type="number" class="dim-input" id="input-height" min="64" max="16384" step="1" value="1080" aria-label="Height">
+								<span class="dim-unit" aria-hidden="true">px</span>
+								<button type="button" class="ratio-toggle" id="btn-lock-ratio" aria-pressed="true" title="16:9">
+									<span id="txt-lock-ratio">16:9</span>
+								</button>
+							</div>
+						</div>
+
+						<button type="button" class="download-cta" id="btn-download-now">
+							<span id="txt-download-cta">Download PNG · 1920×1080</span>
+						</button>
+						<p class="export-feedback" id="export-error-msg" role="alert" hidden></p>
+
+						<div class="sheet-divider" role="separator"></div>
+
+						<div class="export-field print-block">
+							<div class="print-header-row">
+								<span class="field-caption" id="lbl-print-heading">Print / PDF</span>
+								<span class="print-hint" id="lbl-print-hint">Landscape · Full chart</span>
+							</div>
+							<div class="print-controls-row">
+								<div class="pill-track pill-track-2" role="radiogroup" aria-labelledby="lbl-print-heading">
+									<button type="button" class="track-pill" role="radio" data-print-choice="color" id="pill-print-color" aria-checked="true">Color</button>
+									<button type="button" class="track-pill" role="radio" data-print-choice="mono" id="pill-print-mono" aria-checked="false">B&amp;W</button>
+								</div>
+								<button type="button" class="print-cta" id="btn-print-now">
+									<svg class="icon-15" viewBox="0 0 16 16" aria-hidden="true">
+										<path d="M4.5 5.25V2.5h7v2.75M4.5 11.5H2.75v-4.5c0-.97.78-1.75 1.75-1.75h7c.97 0 1.75.78 1.75 1.75v4.5H11.5M4.5 9.5h7v4h-7v-4Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+									</svg>
+									<span id="txt-print-action">Print…</span>
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- 4. Quiet GitHub Repository Icon Link -->
+				<a class="ghost-pill icon-only-sm" href="https://github.com/usagi/rust-memory-container-cs" target="_blank" rel="noopener" aria-label="GitHub Repository" title="GitHub">
+					<svg class="icon-15" viewBox="0 0 16 16" aria-hidden="true">
+						<path fill="currentColor" d="M8 1.2a6.8 6.8 0 0 0-2.15 13.25c.34.06.46-.15.46-.33v-1.16c-1.89.41-2.29-.91-2.29-.91-.31-.78-.76-.99-.76-.99-.62-.42.05-.41.05-.41.68.05 1.04.7 1.04.7.61 1.04 1.59.74 1.98.57.06-.44.24-.74.43-.91-1.51-.17-3.1-.76-3.1-3.37 0-.75.27-1.36.7-1.84-.07-.17-.3-.86.07-1.8 0 0 .57-.18 1.87.7a6.5 6.5 0 0 1 3.4 0c1.3-.88 1.87-.7 1.87-.7.37.94.14 1.63.07 1.8.44.48.7 1.09.7 1.84 0 2.62-1.59 3.2-3.11 3.37.25.21.46.63.46 1.27v1.89c0 .18.12.4.47.33A6.8 6.8 0 0 0 8 1.2Z"/>
+					</svg>
+					<span class="gh-label">GitHub</span>
+				</a>
+			</nav>
+		</header>
+
+		<!-- Main Hero Cheat-sheet Stage + Non-Overlapping Below-Diagram Detail Strip -->
+		<main class="main-layout">
+			<div class="stage-frame">
+				<div class="diagram-viewport" id="diagram-viewport" aria-label="Rust Memory Container Cheat-sheet">
+					<div class="diagram-canvas-wrap" id="diagram-stage"></div>
+				</div>
+
+				<!-- Placed after #inspector-sheet via CSS visual anchor, or kept inside .stage-frame while roving tabindex + Enter jumps straight to #inspector-sheet -->
+				<div class="zoom-hud" role="group" aria-label="Zoom">
+					<button type="button" class="zoom-btn" id="btn-zoom-out" aria-label="Zoom out">−</button>
+					<button type="button" class="zoom-pct" id="btn-zoom-reset" aria-label="Reset zoom">100%</button>
+					<button type="button" class="zoom-btn" id="btn-zoom-in" aria-label="Zoom in">+</button>
+				</div>
+			</div>
+
+			<!-- In-flow Detail Strip directly below the diagram (never occludes multi-thread flowchart branches) -->
+			<section class="inspector-strip" id="inspector-sheet" aria-label="Container Details" hidden>
+				<div class="inspector-meta">
+					<div class="inspector-top">
+						<div class="inspector-title-group">
+							<code class="inspector-sig" id="insp-sig"></code>
+							<span class="inspector-badge" id="insp-placement"></span>
+						</div>
+						<div class="inspector-actions">
+							<a class="docs-pill" id="insp-doc-link" href="https://doc.rust-lang.org/std/" target="_blank" rel="noopener">std docs ↗</a>
+							<button type="button" class="docs-pill" id="btn-copy-code">Copy</button>
+							<button type="button" class="close-btn" id="btn-close-inspector" aria-label="Close">×</button>
+						</div>
+					</div>
+					<p class="inspector-path" id="insp-path"></p>
+				</div>
+				<pre class="inspector-code"><code id="insp-code"></code></pre>
+			</section>
+		</main>
+
+		<!-- Accessible Route Reference (collapsed on desktop; expanded as >=44px tap cards by default on <=640px narrow screens) -->
+		<footer class="app-footer">
+			<details class="ref-disclosure" id="ref-disclosure">
+				<summary class="ref-summary">
+					<span id="lbl-ref-toggle">Decision Table</span>
+				</summary>
+				<div class="paths-table-wrap">
+					<table class="paths-table">
+						<thead>
+							<tr>
+								<th>Container</th>
+								<th>Placement</th>
+								<th>Path</th>
+								<th>Docs</th>
+							</tr>
+						</thead>
+						<tbody id="paths-tbody"></tbody>
+					</table>
+				</div>
+			</details>
+		</footer>
+	</div>
+
+	<script type="module" src="./app.js"></script>
+</body>
+</html>

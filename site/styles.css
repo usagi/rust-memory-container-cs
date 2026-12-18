@@ -1,0 +1,1357 @@
+/* Rust Memory Container Cheat-sheet (1.100.1) — Unified Theme Tokens & Minimal Viewer Chrome */
+/* UNArtDesign 1.1 / 1.2 reference palette SHA-256: bd142200794ddc894d48a19a326174baa863c434e5e7467792c28958137d344f */
+
+:root,
+[data-un-theme="annular-eclipse"] {
+	--un-surface: #0b1020;
+	--un-elevated: #131b33;
+	--un-control: rgba(255, 246, 231, 0.055);
+	--un-control-hover: rgba(255, 246, 231, 0.105);
+	--un-hairline: rgba(137, 148, 181, 0.24);
+	--un-boundary: #8994b5;
+	--un-text: #fff6e7;
+	--un-secondary: #c1c5db;
+	--un-primary: #ffcf39;
+	--un-on-primary: #0b1020;
+	--un-focus: #c5acff;
+	--un-star: #ffcf39;
+	--un-hud-bg: rgba(17, 24, 46, 0.86);
+	--un-shadow: 0 16px 40px rgba(0, 0, 0, 0.52), 0 2px 8px rgba(0, 0, 0, 0.32);
+	color-scheme: dark;
+}
+
+[data-un-theme="midnight-sun"] {
+	--un-surface: #fff5e4;
+	--un-elevated: #fbf0dc;
+	--un-control: rgba(22, 27, 51, 0.05);
+	--un-control-hover: rgba(22, 27, 51, 0.095);
+	--un-hairline: rgba(135, 115, 145, 0.28);
+	--un-boundary: #877391;
+	--un-text: #161b33;
+	--un-secondary: #53506a;
+	--un-primary: #161b33;
+	--un-on-primary: #fff5e4;
+	--un-focus: #684491;
+	--un-star: #161b33;
+	--un-hud-bg: rgba(251, 240, 220, 0.9);
+	--un-shadow: 0 16px 36px rgba(22, 27, 51, 0.16), 0 2px 8px rgba(22, 27, 51, 0.08);
+	color-scheme: light;
+}
+
+[data-un-theme="the-first-dark"] {
+	--un-surface: #0d0d0d;
+	--un-elevated: #181818;
+	--un-control: rgba(255, 255, 255, 0.06);
+	--un-control-hover: rgba(255, 255, 255, 0.11);
+	--un-hairline: rgba(255, 255, 255, 0.16);
+	--un-boundary: #6e6e6e;
+	--un-text: #ffffff;
+	--un-secondary: #a3a3a3;
+	--un-primary: #ffc000;
+	--un-on-primary: #0d0d0d;
+	--un-focus: #5b9bd5;
+	--un-star: #ffc000;
+	--un-hud-bg: rgba(24, 24, 24, 0.88);
+	--un-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.4);
+	color-scheme: dark;
+}
+
+[data-un-theme="the-first-light"] {
+	--un-surface: #f2f2f2;
+	--un-elevated: #ffffff;
+	--un-control: rgba(0, 0, 0, 0.05);
+	--un-control-hover: rgba(0, 0, 0, 0.09);
+	--un-hairline: rgba(0, 0, 0, 0.15);
+	--un-boundary: #737373;
+	--un-text: #111111;
+	--un-secondary: #525252;
+	--un-primary: #1a1a1a;
+	--un-on-primary: #ffffff;
+	--un-focus: #1d56a8;
+	--un-star: #993f00;
+	--un-hud-bg: rgba(255, 255, 255, 0.9);
+	--un-shadow: 0 14px 34px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.07);
+	color-scheme: light;
+}
+
+/* 1.0 legacy stored-preference compatibility only */
+[data-un-theme="lunar-eclipse"] {
+	--un-surface: #211831;
+	--un-elevated: #2b2040;
+	--un-control: rgba(255, 243, 222, 0.06);
+	--un-control-hover: rgba(255, 243, 222, 0.11);
+	--un-hairline: rgba(171, 148, 191, 0.26);
+	--un-boundary: #ab94bf;
+	--un-text: #fff3de;
+	--un-secondary: #ddd0e6;
+	--un-primary: #ffce46;
+	--un-on-primary: #211831;
+	--un-focus: #cdb6ff;
+	--un-star: #ffce46;
+	--un-hud-bg: rgba(43, 32, 64, 0.88);
+	--un-shadow: 0 16px 40px rgba(0, 0, 0, 0.52);
+	color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+[hidden] {
+	display: none !important;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	background: var(--un-surface);
+	color: var(--un-text);
+	font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+	font-size: 13.5px;
+	line-height: 1.45;
+	min-height: 100vh;
+	-webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+	outline: 2px solid var(--un-focus);
+	outline-offset: 2px;
+}
+
+.app-root {
+	max-width: 1800px;
+	margin: 0 auto;
+	padding: 0 16px 28px;
+	display: flex;
+	flex-direction: column;
+}
+
+/* --- Slim Single-Line Utility Header --- */
+.chrome-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 16px;
+	min-height: 48px;
+	padding: 8px 2px;
+}
+
+.brand-lockup {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+	color: var(--un-secondary);
+	min-width: 0;
+	user-select: none;
+}
+
+.brand-mark {
+	color: var(--un-star);
+	font-size: 13px;
+}
+
+.brand-name {
+	font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+	font-weight: 600;
+	letter-spacing: 0.03em;
+	font-size: 12px;
+}
+
+.brand-sep {
+	opacity: 0.45;
+}
+
+.brand-slug {
+	font-weight: 600;
+	color: var(--un-text);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.brand-tag {
+	font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+	font-size: 11px;
+	padding: 1px 6px;
+	border-radius: 999px;
+	background: var(--un-control);
+	color: var(--un-secondary);
+}
+
+.chrome-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+.menu-anchor {
+	position: relative;
+}
+
+.ghost-pill,
+.primary-pill {
+	height: 32px;
+	padding: 0 11px;
+	border-radius: 8px;
+	font-family: inherit;
+	font-size: 12.5px;
+	font-weight: 550;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	cursor: pointer;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease;
+}
+
+.ghost-pill {
+	background: var(--un-control);
+	color: var(--un-text);
+	border: 1px solid var(--un-hairline);
+}
+
+.ghost-pill:hover,
+.ghost-pill[aria-expanded="true"] {
+	background: var(--un-control-hover);
+}
+
+.primary-pill {
+	background: var(--un-primary);
+	color: var(--un-on-primary);
+	border: 1px solid transparent;
+	font-weight: 650;
+	padding: 0 13px;
+}
+
+.primary-pill:hover,
+.primary-pill[aria-expanded="true"] {
+	opacity: 0.92;
+}
+
+.icon-15 {
+	width: 14.5px;
+	height: 14.5px;
+	flex-shrink: 0;
+}
+
+.icon-chevron {
+	width: 12px;
+	height: 12px;
+	opacity: 0.7;
+	flex-shrink: 0;
+}
+
+/* Theme Swatch Dots */
+.swatch-dot {
+	width: 11px;
+	height: 11px;
+	border-radius: 50%;
+	border: 1px solid rgba(128, 128, 128, 0.45);
+	flex-shrink: 0;
+	display: inline-block;
+}
+
+.swatch-system {
+	background: linear-gradient(135deg, #0b1020 50%, #fff5e4 50%);
+}
+
+.swatch-annular {
+	background: radial-gradient(circle at 65% 35%, #ffcf39 28%, #0b1020 32%);
+}
+
+.swatch-midnight {
+	background: radial-gradient(circle at 65% 35%, #161b33 28%, #fff5e4 32%);
+}
+
+.swatch-first-dark {
+	background: radial-gradient(circle at 65% 35%, #00b0f0 28%, #0d0d0d 32%);
+}
+
+.swatch-first-light {
+	background: radial-gradient(circle at 65% 35%, #2b6812 28%, #f2f2f2 32%);
+}
+
+/* --- Popovers (Theme Menu, Language Menu, Export Sheet) --- */
+.popover {
+	position: absolute;
+	top: calc(100% + 6px);
+	right: 0;
+	z-index: 60;
+	background: var(--un-elevated);
+	color: var(--un-text);
+	border: 1px solid var(--un-hairline);
+	border-radius: 12px;
+	box-shadow: var(--un-shadow);
+}
+
+.menu-list {
+	min-width: 214px;
+	padding: 5px;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.lang-list {
+	min-width: 168px;
+}
+
+.menu-divider {
+	height: 1px;
+	background: var(--un-hairline);
+	margin: 3px 6px;
+}
+
+.menu-item {
+	width: 100%;
+	min-height: 32px;
+	padding: 0 10px;
+	border: 0;
+	border-radius: 7px;
+	background: transparent;
+	color: var(--un-text);
+	font-family: inherit;
+	font-size: 12.5px;
+	font-weight: 500;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	cursor: pointer;
+	text-align: left;
+}
+
+.menu-item:hover {
+	background: var(--un-control-hover);
+}
+
+.menu-item[aria-checked="true"] {
+	font-weight: 650;
+	background: var(--un-control);
+}
+
+.menu-item-text {
+	flex: 1;
+}
+
+.menu-check {
+	font-size: 12px;
+	width: 14px;
+	text-align: right;
+	color: var(--un-text);
+}
+
+/* Export Popover Sheet */
+.export-sheet {
+	width: 304px;
+	max-width: calc(100vw - 24px);
+	padding: 14px;
+	display: flex;
+	flex-direction: column;
+	gap: 13px;
+}
+
+.export-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.field-caption {
+	font-size: 11.5px;
+	font-weight: 600;
+	color: var(--un-secondary);
+	letter-spacing: 0.02em;
+}
+
+.pill-track {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 3px;
+	padding: 3px;
+	border-radius: 8px;
+	background: var(--un-control);
+}
+
+.track-pill {
+	height: 28px;
+	padding: 0 4px;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--un-secondary);
+	font-family: inherit;
+	font-size: 11.5px;
+	font-weight: 600;
+	cursor: pointer;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.track-pill:hover {
+	color: var(--un-text);
+	background: var(--un-control-hover);
+}
+
+/* Selected pill has BOTH surface fill and distinct 1.5px boundary ring so light themes & forced-colors never lose selection */
+.track-pill[aria-checked="true"] {
+	background: var(--un-surface);
+	color: var(--un-text);
+	box-shadow: inset 0 0 0 1.5px var(--un-boundary), 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+.custom-dims {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: 4px;
+}
+
+.dim-input {
+	flex: 1;
+	min-width: 0;
+	height: 30px;
+	padding: 0 8px;
+	border-radius: 6px;
+	border: 1px solid var(--un-hairline);
+	background: var(--un-surface);
+	color: var(--un-text);
+	font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+	font-size: 12px;
+}
+
+.dim-sep,
+.dim-unit {
+	font-size: 11.5px;
+	color: var(--un-secondary);
+}
+
+.ratio-toggle {
+	height: 30px;
+	padding: 0 9px;
+	border-radius: 6px;
+	border: 1px solid var(--un-hairline);
+	background: transparent;
+	color: var(--un-secondary);
+	font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+	font-size: 11px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.ratio-toggle[aria-pressed="true"] {
+	background: var(--un-control-hover);
+	color: var(--un-text);
+	border-color: var(--un-boundary);
+}
+
+.download-cta {
+	width: 100%;
+	height: 36px;
+	border: 0;
+	border-radius: 8px;
+	background: var(--un-primary);
+	color: var(--un-on-primary);
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 700;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+}
+
+.download-cta:hover {
+	opacity: 0.93;
+}
+
+.download-cta[aria-busy="true"] {
+	opacity: 0.72;
+	cursor: progress;
+}
+
+.export-feedback {
+	margin: -4px 0 0;
+	font-size: 11.5px;
+	color: var(--un-text);
+	line-height: 1.35;
+}
+
+.sheet-divider {
+	height: 1px;
+	background: var(--un-hairline);
+	margin: 1px 0;
+}
+
+.print-header-row {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.print-hint {
+	font-size: 11px;
+	color: var(--un-secondary);
+}
+
+.print-controls-row {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 8px;
+	align-items: center;
+}
+
+.pill-track-2 {
+	grid-template-columns: repeat(2, 1fr);
+}
+
+.print-cta {
+	height: 34px;
+	padding: 0 12px;
+	border-radius: 8px;
+	border: 1px solid var(--un-boundary);
+	background: var(--un-control);
+	color: var(--un-text);
+	font-family: inherit;
+	font-size: 12.5px;
+	font-weight: 650;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	white-space: nowrap;
+}
+
+.print-cta:hover {
+	background: var(--un-control-hover);
+}
+
+/* --- Main Hero Cheat-sheet Stage (Fixed 16:9 Outer Box -> 0px Zoom Button Drift) --- */
+.main-layout {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.stage-frame {
+	position: relative;
+	display: block;
+}
+
+.diagram-viewport {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	overflow: auto;
+	border-radius: 10px;
+	border: 1px solid var(--un-hairline);
+	background: var(--un-surface);
+}
+
+.diagram-viewport.is-pannable {
+	cursor: grab;
+}
+
+.diagram-viewport.is-panning {
+	cursor: grabbing;
+	user-select: none;
+}
+
+.diagram-canvas-wrap {
+	width: 100%;
+	transform-origin: top left;
+}
+
+.diagram-canvas-wrap svg {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+/* --- Route & Footnote Highlighting --- */
+.diagram-canvas-wrap svg :is(.rmccs-group, .rmccs-node, .rmccs-edge, .rmccs-fn, .rmccs-candidate) {
+	transition: opacity 130ms ease;
+}
+
+.diagram-canvas-wrap svg[data-highlighting="true"] :is(.rmccs-group, .rmccs-node, .rmccs-edge, .rmccs-fn, .rmccs-candidate) {
+	opacity: 0.22;
+}
+
+.diagram-canvas-wrap svg[data-highlighting="true"] :is(.rmccs-group, .rmccs-node, .rmccs-edge, .rmccs-fn, .rmccs-candidate)[data-route-active="true"] {
+	opacity: 1;
+}
+
+/* --- Distinct Visual Geometry for Hover vs Selected vs Keyboard Focus --- */
+.diagram-canvas-wrap svg .rmccs-candidate,
+.diagram-canvas-wrap svg .rmccs-node,
+.diagram-canvas-wrap svg .rmccs-edge,
+.diagram-canvas-wrap svg #grp-references-group > text {
+	cursor: pointer;
+}
+
+.diagram-canvas-wrap svg .rmccs-node rect,
+.diagram-canvas-wrap svg .rmccs-edge path.rmccs-edge-line {
+	transition: stroke-width 110ms ease;
+}
+
+.diagram-canvas-wrap svg .rmccs-node:hover rect {
+	stroke-width: 2.5;
+}
+
+.diagram-canvas-wrap svg .rmccs-node[data-pinned="true"] rect {
+	stroke-width: 3;
+	filter: drop-shadow(0 0 5px rgba(128, 128, 128, 0.38));
+}
+
+.diagram-canvas-wrap svg .rmccs-edge:hover path.rmccs-edge-line {
+	stroke-width: 2.5;
+}
+
+.diagram-canvas-wrap svg .rmccs-edge[data-pinned="true"] path.rmccs-edge-line {
+	stroke-width: 2.85;
+}
+
+.diagram-canvas-wrap svg .rmccs-candidate rect.rmccs-hit {
+	transition: stroke-opacity 120ms ease, fill-opacity 120ms ease;
+}
+
+/* 1. Hover: subtle hairline box */
+.diagram-canvas-wrap svg .rmccs-candidate:hover rect.rmccs-hit {
+	fill: var(--un-text);
+	fill-opacity: 0.05;
+	stroke: var(--un-boundary);
+	stroke-width: 1.25;
+	stroke-opacity: 0.7;
+}
+
+/* 2. Locked Selection: tinted row fill + solid 3.5px vertical left accent bar */
+.diagram-canvas-wrap svg .rmccs-candidate[data-selected="true"] rect.rmccs-hit {
+	fill: var(--un-text);
+	fill-opacity: 0.095;
+	stroke: var(--un-boundary);
+	stroke-width: 1.4;
+	stroke-opacity: 0.9;
+}
+
+.diagram-canvas-wrap svg .rmccs-candidate[data-selected="true"] line.rmccs-sel-bar {
+	stroke: var(--un-primary);
+}
+
+/* 3. Keyboard Focus: independent outer focus ring */
+.diagram-canvas-wrap svg .rmccs-candidate:focus {
+	outline: none;
+}
+
+.diagram-canvas-wrap svg .rmccs-candidate:focus-visible {
+	outline: 2px solid var(--un-focus);
+	outline-offset: 2px;
+}
+
+.diagram-canvas-wrap svg .rmccs-candidate:focus-visible rect.rmccs-hit {
+	stroke: var(--un-focus);
+	stroke-width: 2;
+	stroke-opacity: 1;
+}
+
+/* Floating Bottom-Center Zoom Pill (0px drift across zoom levels) */
+.zoom-hud {
+	position: absolute;
+	left: 50%;
+	bottom: 8px;
+	transform: translateX(-50%);
+	z-index: 20;
+	display: inline-flex;
+	align-items: center;
+	padding: 2px;
+	border-radius: 8px;
+	background: var(--un-hud-bg);
+	backdrop-filter: blur(8px);
+	border: 1px solid var(--un-hairline);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+	opacity: 0.82;
+	transition: opacity 140ms ease;
+}
+
+.zoom-hud:hover,
+.zoom-hud:focus-within {
+	opacity: 1;
+}
+
+.zoom-btn,
+.zoom-pct {
+	height: 28px;
+	border: 0;
+	background: transparent;
+	color: var(--un-secondary);
+	font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+	border-radius: 6px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.zoom-btn {
+	width: 30px;
+	font-size: 15px;
+}
+
+.zoom-pct {
+	min-width: 50px;
+	padding: 0 6px;
+	font-size: 11.5px;
+}
+
+.zoom-btn:hover,
+.zoom-pct:hover {
+	background: var(--un-control-hover);
+	color: var(--un-text);
+}
+
+/* --- Non-Overlapping Below-Diagram Detail Strip --- */
+.inspector-strip {
+	display: grid;
+	grid-template-columns: minmax(260px, 1fr) minmax(280px, 1.15fr);
+	gap: 12px 16px;
+	align-items: start;
+	padding: 12px 14px;
+	border-radius: 10px;
+	background: var(--un-elevated);
+	border: 1px solid var(--un-hairline);
+	box-shadow: inset 3.5px 0 0 var(--un-primary);
+}
+
+.inspector-meta {
+	min-width: 0;
+}
+
+.inspector-top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.inspector-title-group {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.inspector-sig {
+	font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+	font-size: 15px;
+	font-weight: 700;
+}
+
+.inspector-badge {
+	display: inline-block;
+	font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+	font-size: 11px;
+	padding: 2px 7px;
+	border-radius: 999px;
+	background: var(--un-control);
+	color: var(--un-secondary);
+}
+
+.inspector-actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.docs-pill {
+	height: 28px;
+	padding: 0 10px;
+	border-radius: 6px;
+	background: var(--un-control);
+	border: 1px solid var(--un-hairline);
+	color: var(--un-text);
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	white-space: nowrap;
+}
+
+.docs-pill:hover {
+	background: var(--un-control-hover);
+}
+
+.close-btn {
+	width: 28px;
+	height: 28px;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--un-secondary);
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.close-btn:hover {
+	background: var(--un-control-hover);
+	color: var(--un-text);
+}
+
+.inspector-path {
+	margin: 7px 0 0;
+	font-size: 12.5px;
+	color: var(--un-secondary);
+	line-height: 1.45;
+}
+
+.inspector-code {
+	margin: 0;
+	padding: 9px 11px;
+	border-radius: 8px;
+	background: var(--un-surface);
+	border: 1px solid var(--un-hairline);
+	font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+	font-size: 12px;
+	line-height: 1.45;
+	overflow-x: auto;
+	min-width: 0;
+}
+
+/* --- Footer Accessible Route Reference --- */
+.app-footer {
+	margin-top: 8px;
+}
+
+.ref-disclosure {
+	font-size: 12.5px;
+	color: var(--un-secondary);
+}
+
+.ref-summary {
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 34px;
+	padding: 4px 8px;
+	border-radius: 6px;
+	user-select: none;
+	font-weight: 600;
+}
+
+.ref-summary:hover {
+	color: var(--un-text);
+	background: var(--un-control);
+}
+
+.paths-table-wrap {
+	margin-top: 8px;
+	overflow-x: auto;
+	border: 1px solid var(--un-hairline);
+	border-radius: 8px;
+}
+
+.paths-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 12.5px;
+}
+
+.paths-table th,
+.paths-table td {
+	text-align: left;
+	padding: 8px 10px;
+	border-bottom: 1px solid var(--un-hairline);
+	vertical-align: top;
+}
+
+.paths-table th {
+	background: var(--un-control);
+	color: var(--un-secondary);
+	font-weight: 600;
+}
+
+.paths-table code {
+	font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+	font-weight: 650;
+	color: var(--un-text);
+	white-space: nowrap;
+}
+
+.paths-table tr.clickable-row {
+	cursor: pointer;
+}
+
+.paths-table tr.clickable-row:hover {
+	background: var(--un-control);
+}
+
+.paths-table tr.clickable-row[data-selected="true"] {
+	background: var(--un-control-hover);
+	box-shadow: inset 3.5px 0 0 var(--un-primary);
+}
+
+.paths-table tbody[data-filtering="true"] tr.clickable-row:not([data-route-match="true"]) {
+	opacity: 0.36;
+}
+
+.paths-table tr.inline-detail-row td {
+	padding: 10px 12px 12px;
+	background: var(--un-elevated);
+	box-shadow: inset 3.5px 0 0 var(--un-primary);
+}
+
+.inline-detail-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+.inline-detail-actions {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+.ext-link {
+	color: var(--un-text);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+	white-space: nowrap;
+}
+
+@media (max-width: 780px) {
+	.inspector-strip {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* --- Narrow Screen (<=640px / 390px) Ergonomic Card List --- */
+@media (max-width: 640px) {
+	.app-root {
+		padding: 0 10px 24px;
+	}
+	.brand-name,
+	.brand-sep,
+	.gh-label {
+		display: none;
+	}
+	.icon-only-sm {
+		padding: 0 9px;
+	}
+	.popover {
+		right: 0;
+		left: auto;
+	}
+	.export-sheet {
+		position: fixed;
+		top: 54px;
+		right: 10px;
+		left: 10px;
+		width: auto;
+		max-width: none;
+	}
+	.zoom-btn {
+		width: 36px;
+		height: 34px;
+	}
+	.zoom-pct {
+		height: 34px;
+		min-width: 54px;
+	}
+	.ref-summary {
+		min-height: 44px;
+		padding: 8px 10px;
+		font-size: 13.5px;
+		color: var(--un-text);
+	}
+	.paths-table-wrap {
+		border: 0;
+		overflow-x: visible;
+	}
+	.paths-table,
+	.paths-table tbody {
+		display: flex;
+		flex-direction: column;
+		gap: 7px;
+	}
+	.paths-table thead {
+		display: none;
+	}
+	.paths-table tr.clickable-row {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: 4px 10px;
+		align-items: center;
+		min-height: 52px;
+		padding: 10px 12px;
+		border: 1px solid var(--un-hairline);
+		border-radius: 9px;
+		background: var(--un-elevated);
+	}
+	.paths-table tr.clickable-row td {
+		padding: 0;
+		border: 0;
+	}
+	.paths-table tr.clickable-row td.cell-sig {
+		grid-column: 1;
+		grid-row: 1;
+	}
+	.paths-table tr.clickable-row td.cell-sig code {
+		font-size: 13.5px;
+		white-space: normal;
+		word-break: break-word;
+	}
+	.paths-table tr.clickable-row td.cell-doc {
+		grid-column: 2;
+		grid-row: 1;
+	}
+	.paths-table tr.clickable-row td.cell-doc .ext-link {
+		display: inline-flex;
+		align-items: center;
+		min-height: 32px;
+		padding: 0 8px;
+		border-radius: 6px;
+		background: var(--un-control);
+		text-decoration: none;
+		font-size: 12px;
+		font-weight: 600;
+	}
+	.paths-table tr.clickable-row td.cell-cat {
+		grid-column: 1 / -1;
+		grid-row: 2;
+		font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+		font-size: 11px;
+		color: var(--un-secondary);
+	}
+	.paths-table tr.clickable-row td.cell-path {
+		grid-column: 1 / -1;
+		grid-row: 3;
+		font-size: 12px;
+		color: var(--un-secondary);
+		line-height: 1.4;
+	}
+	.paths-table tr.inline-detail-row {
+		display: block;
+		margin-top: -4px;
+		border: 1px solid var(--un-hairline);
+		border-radius: 0 0 9px 9px;
+		overflow: hidden;
+	}
+	.paths-table tr.inline-detail-row td {
+		display: block;
+		border: 0;
+	}
+}
+
+@media (forced-colors: active) {
+	.ghost-pill,
+	.primary-pill,
+	.docs-pill,
+	.popover,
+	.inspector-strip,
+	.diagram-viewport {
+		border: 1px solid ButtonText;
+	}
+	.track-pill[aria-checked="true"],
+	.menu-item[aria-checked="true"],
+	.ratio-toggle[aria-pressed="true"] {
+		outline: 2px solid Highlight;
+		outline-offset: -2px;
+	}
+	:focus-visible {
+		outline: 2px solid Highlight !important;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition: none !important;
+		animation: none !important;
+	}
+}
+
+/* --- Print & Monochrome Laser Stylesheet (A4 / Letter Landscape Single-Sheet Fit) --- */
+@page {
+	size: landscape;
+	margin: 7mm;
+}
+
+@media print {
+	:root,
+	html,
+	body {
+		color-scheme: light !important;
+		-webkit-print-color-adjust: exact !important;
+		print-color-adjust: exact !important;
+		margin: 0 !important;
+		padding: 0 !important;
+		width: 100% !important;
+		height: auto !important;
+		min-height: 0 !important;
+		background: #ffffff !important;
+		color: #000000 !important;
+		overflow: visible !important;
+	}
+
+	/* Hide all interactive Web UI chrome, scrollbars, popovers, detail strips, and footer tables */
+	.chrome-bar,
+	.zoom-hud,
+	.inspector-strip,
+	.app-footer,
+	.popover {
+		display: none !important;
+	}
+
+	.app-root,
+	.main-layout {
+		max-width: none !important;
+		width: 100% !important;
+		margin: 0 !important;
+		padding: 0 !important;
+		gap: 0 !important;
+		min-height: 0 !important;
+	}
+
+	.stage-frame {
+		width: 100% !important;
+		height: 96vh !important;
+		margin: 0 !important;
+		padding: 0 !important;
+		display: flex !important;
+		align-items: center !important;
+		justify-content: center !important;
+		break-inside: avoid !important;
+		page-break-inside: avoid !important;
+	}
+
+	.diagram-viewport {
+		width: 100% !important;
+		height: 100% !important;
+		aspect-ratio: auto !important;
+		overflow: visible !important;
+		border: 0 !important;
+		border-radius: 0 !important;
+		background: transparent !important;
+		display: flex !important;
+		align-items: center !important;
+		justify-content: center !important;
+	}
+
+	/* Reset any active zoom % or pan offset during print while preserving session state after print */
+	.diagram-canvas-wrap {
+		width: 100% !important;
+		height: 100% !important;
+		transform: none !important;
+		display: flex !important;
+		align-items: center !important;
+		justify-content: center !important;
+	}
+
+	.diagram-canvas-wrap svg {
+		display: block !important;
+		width: min(100%, calc(95vh * 16 / 9)) !important;
+		height: auto !important;
+		max-width: 100% !important;
+		max-height: 95vh !important;
+		margin: 0 auto !important;
+	}
+
+	/* Always clear route dimming & interactive selection overlays on paper */
+	.diagram-canvas-wrap svg :is(.rmccs-group, .rmccs-node, .rmccs-edge, .rmccs-fn, .rmccs-candidate) {
+		opacity: 1 !important;
+		transition: none !important;
+	}
+
+	.diagram-canvas-wrap svg rect.rmccs-hit,
+	.diagram-canvas-wrap svg line.rmccs-sel-bar,
+	.diagram-canvas-wrap svg path.rmccs-edge-hit {
+		display: none !important;
+		fill: transparent !important;
+		stroke: none !important;
+	}
+
+	.diagram-canvas-wrap svg .rmccs-node rect {
+		filter: none !important;
+	}
+
+	/* Pure white surfaces -> zero 5% toner dust and zero dark-mode black toner dump */
+	.diagram-canvas-wrap svg rect.rmccs-bg,
+	.diagram-canvas-wrap svg .rmccs-node rect {
+		fill: #ffffff !important;
+	}
+
+	/* 1. Default Paper-White High-Density Color Print (`data-print-mode="color"`):
+	      8.5:1–11.5:1 contrast deep inks on #ffffff — vivid on Color Laser/Inkjet/PDF, dark & crisp on Mono Laser */
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg #header text,
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg #footnotes text,
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg #footnotes tspan,
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg #footer text,
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg .rmccs-group text,
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg .rmccs-node text,
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg tspan.rmccs-comp,
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg tspan.rmccs-fn-ref {
+		fill: #000000 !important;
+	}
+
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg #header > line,
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg #groups > line {
+		stroke: #222222 !important;
+		stroke-width: 0.95px !important;
+		stroke-opacity: 1 !important;
+	}
+
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg .rmccs-node rect {
+		stroke-width: 2px !important;
+		stroke-opacity: 1 !important;
+	}
+
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg .rmccs-edge path.rmccs-edge-line {
+		stroke-width: 1.95px !important;
+		stroke-opacity: 1 !important;
+	}
+
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg .rmccs-group rect {
+		stroke-width: 1.35px !important;
+		stroke-opacity: 1 !important;
+	}
+
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg {
+		--pr-thread: #164a0e;
+		--pr-ownership: #7a3200;
+		--pr-mutability: #664000;
+		--pr-type: #16438a;
+		--pr-access: #9e0b22;
+		--pr-container: #005466;
+		--pr-secondary: #1a1a1a;
+	}
+
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg [data-role="thread"] > rect,
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg .rmccs-edge[data-role="thread"] path.rmccs-edge-line { stroke: var(--pr-thread) !important; }
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg .rmccs-edge[data-role="thread"] polygon,
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg text.rmccs-edge-lbl[data-role="thread"],
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg tspan.rmccs-tok[data-role="thread"] { fill: var(--pr-thread) !important; }
+
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg [data-role="ownership"] > rect,
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg .rmccs-edge[data-role="ownership"] path.rmccs-edge-line { stroke: var(--pr-ownership) !important; }
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg .rmccs-edge[data-role="ownership"] polygon,
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg text.rmccs-edge-lbl[data-role="ownership"],
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg tspan.rmccs-tok[data-role="ownership"] { fill: var(--pr-ownership) !important; }
+
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg [data-role="mutability"] > rect,
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg .rmccs-edge[data-role="mutability"] path.rmccs-edge-line { stroke: var(--pr-mutability) !important; }
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg .rmccs-edge[data-role="mutability"] polygon,
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg text.rmccs-edge-lbl[data-role="mutability"],
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg tspan.rmccs-tok[data-role="mutability"] { fill: var(--pr-mutability) !important; }
+
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg [data-role="type"] > rect,
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg .rmccs-edge[data-role="type"] path.rmccs-edge-line { stroke: var(--pr-type) !important; }
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg .rmccs-edge[data-role="type"] polygon,
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg text.rmccs-edge-lbl[data-role="type"],
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg tspan.rmccs-tok[data-role="type"] { fill: var(--pr-type) !important; }
+
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg [data-role="access"] > rect,
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg .rmccs-edge[data-role="access"] path.rmccs-edge-line { stroke: var(--pr-access) !important; }
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg .rmccs-edge[data-role="access"] polygon,
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg text.rmccs-edge-lbl[data-role="access"],
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg tspan.rmccs-tok[data-role="access"] { fill: var(--pr-access) !important; }
+
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg tspan.rmccs-tok[data-role="container"] { fill: var(--pr-container) !important; }
+
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg [data-role="secondary"] > rect,
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg .rmccs-edge[data-role="secondary"] path.rmccs-edge-line { stroke: var(--pr-secondary) !important; }
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg .rmccs-edge[data-role="secondary"] polygon,
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg text.rmccs-edge-lbl[data-role="secondary"],
+	html:not([data-print-mode="mono"]) .diagram-canvas-wrap svg tspan.rmccs-tok[data-role="secondary"] { fill: var(--pr-secondary) !important; }
+
+	/* 2. Pure K=100% Black Ink Mode (`data-print-mode="mono"`) — zero halftone screening on 600dpi mono laser */
+	html[data-print-mode="mono"] .diagram-canvas-wrap svg text,
+	html[data-print-mode="mono"] .diagram-canvas-wrap svg tspan {
+		fill: #000000 !important;
+	}
+
+	html[data-print-mode="mono"] .diagram-canvas-wrap svg .rmccs-node rect {
+		stroke: #000000 !important;
+		stroke-width: 2px !important;
+		stroke-opacity: 1 !important;
+	}
+
+	html[data-print-mode="mono"] .diagram-canvas-wrap svg .rmccs-edge path.rmccs-edge-line {
+		stroke: #000000 !important;
+		stroke-width: 1.95px !important;
+		stroke-opacity: 1 !important;
+	}
+
+	html[data-print-mode="mono"] .diagram-canvas-wrap svg .rmccs-edge polygon {
+		fill: #000000 !important;
+	}
+
+	html[data-print-mode="mono"] .diagram-canvas-wrap svg .rmccs-group rect {
+		stroke: #000000 !important;
+		stroke-width: 1.25px !important;
+		stroke-opacity: 1 !important;
+	}
+
+	html[data-print-mode="mono"] .diagram-canvas-wrap svg #header > line,
+	html[data-print-mode="mono"] .diagram-canvas-wrap svg #groups > line {
+		stroke: #000000 !important;
+		stroke-width: 0.9px !important;
+		stroke-opacity: 1 !important;
+	}
+}
+
+/* Automatic pure-black upgrade when the print target explicitly reports a monochrome device */
+@media print and (monochrome) {
+	.diagram-canvas-wrap svg text,
+	.diagram-canvas-wrap svg tspan {
+		fill: #000000 !important;
+	}
+	.diagram-canvas-wrap svg .rmccs-node rect {
+		stroke: #000000 !important;
+		stroke-width: 2px !important;
+		stroke-opacity: 1 !important;
+	}
+	.diagram-canvas-wrap svg .rmccs-edge path.rmccs-edge-line {
+		stroke: #000000 !important;
+		stroke-width: 1.95px !important;
+		stroke-opacity: 1 !important;
+	}
+	.diagram-canvas-wrap svg .rmccs-edge polygon {
+		fill: #000000 !important;
+	}
+	.diagram-canvas-wrap svg .rmccs-group rect {
+		stroke: #000000 !important;
+		stroke-width: 1.25px !important;
+		stroke-opacity: 1 !important;
+	}
+	.diagram-canvas-wrap svg #header > line,
+	.diagram-canvas-wrap svg #groups > line {
+		stroke: #000000 !important;
+		stroke-width: 0.9px !important;
+		stroke-opacity: 1 !important;
+	}
+}
