@@ -31,6 +31,12 @@ jobs:
           version: latest
       - name: Generate static SVGs and data.json
         run: cargo run --release -p rmccs-cli
+      - name: Rasterize 1280x640 OGP social preview card (zero PNG in Git)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends librsvg2-bin fonts-dejavu-core fonts-liberation2
+          rsvg-convert -w 1280 -h 640 site/assets/ogp.svg -o site/assets/ogp.png
+          rm -f site/assets/ogp.svg
       - name: Build lazy-loaded export WASM
         run: |
           wasm-pack build --target web --release --no-pack crates/rmccs-wasm --out-dir ../../site/pkg

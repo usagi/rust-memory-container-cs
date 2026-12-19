@@ -11,8 +11,7 @@ use std::fmt::Write as _;
 use crate::scene::{CANVAS_HEIGHT, CANVAS_WIDTH, DiagramScene};
 
 const FONT_MONO: &str = "ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace";
-const FONT_SANS: &str =
-	"system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif";
+const FONT_SANS: &str = "system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif";
 
 /// Escapes XML special characters (`&`, `<`, `>`, `"`, `'`).
 #[must_use]

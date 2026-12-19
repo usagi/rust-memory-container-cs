@@ -4,26 +4,26 @@
   <desc id="rmccs-svg-desc">Decision flowchart from thread count, ownership, allocation, and mutability to Rust std smart pointers and synchronization containers.</desc>
   <rect x="0.00" y="0.00" width="1920.00" height="1080.00" fill="#0b1020"/>
   <g id="header">
-    <text x="36" y="48" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="22" font-weight="700" fill="#ffcf39">✦</text>
-    <text x="68" y="49" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="27" font-weight="700" fill="#fff6e7">Rust Memory Container Cheat-sheet</text>
-    <text x="570" y="48" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="15.5" font-weight="500" fill="#c1c5db">Ownership, Smart Pointers &amp; Interior Mutability</text>
+    <text x="36" y="48" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="22" font-weight="700" fill="#ffcf39">✦</text>
+    <text x="68" y="49" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="27" font-weight="700" fill="#fff6e7">Rust Memory Container Cheat-sheet</text>
+    <text x="570" y="48" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="15.5" font-weight="500" fill="#c1c5db">Ownership, Smart Pointers &amp; Interior Mutability</text>
     <text x="1884" y="48" text-anchor="end" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="14.5" font-weight="600" fill="#c1c5db">Rust 1.100.1  ·  USAGI.NETWORK</text>
     <line x1="36" y1="68" x2="1884" y2="68" stroke="#8994b5" stroke-width="1" stroke-opacity="0.55"/>
   </g>
   <g id="footnotes">
-    <text id="fn-1" x="36.0" y="101.5" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="14.6" fill="#c1c5db">
+    <text id="fn-1" x="36.0" y="101.5" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="14.6" fill="#c1c5db">
       <tspan x="36.0" dy="0">(†1) `mut` is a binding/borrow keyword (`let mut x: T`), not a container.</tspan>
       <tspan x="62.0" dy="21.5">Use `T` (stack) or `Box&lt;T&gt;` (heap) when compile-time borrows suffice.</tspan>
     </text>
-    <text id="fn-2" x="36.0" y="175.5" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="14.6" fill="#c1c5db">
+    <text id="fn-2" x="36.0" y="175.5" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="14.6" fill="#c1c5db">
       <tspan x="36.0" dy="0">(†2) `Atomic*` covers `bool`, integers (`i8..u64`, `*size`) &amp; `AtomicPtr&lt;T&gt;`.</tspan>
       <tspan x="62.0" dy="21.5">Lock-free 1-value ops with `Ordering`; use `Mutex&lt;T&gt;` for multi-field state.</tspan>
     </text>
-    <text id="fn-3" x="682.0" y="101.5" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="14.6" fill="#c1c5db">
+    <text id="fn-3" x="682.0" y="101.5" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="14.6" fill="#c1c5db">
       <tspan x="682.0" dy="0">(†3) `Cell&lt;T&gt;` copies/moves (`Copy`, `.replace()`); `RefCell&lt;T&gt;` checks borrows.</tspan>
       <tspan x="708.0" dy="21.5">Pair `Rc&lt;T&gt;` / `Arc&lt;T&gt;` with `rc::Weak&lt;T&gt;` / `sync::Weak&lt;T&gt;` against cycles.</tspan>
     </text>
-    <text id="fn-4" x="682.0" y="175.5" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="14.6" fill="#c1c5db">
+    <text id="fn-4" x="682.0" y="175.5" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="14.6" fill="#c1c5db">
       <tspan x="682.0" dy="0">(†4) Multi-thread `&lt;unique&gt;` lives in `static` or `thread::scope` without `Arc`.</tspan>
       <tspan x="708.0" dy="21.5">`OnceCell` / `OnceLock` set once; `LazyCell` / `LazyLock` init on 1st access.</tspan>
     </text>
@@ -31,7 +31,7 @@
   <g id="groups">
     <g id="grp-references-group">
       <rect id="references-group" x="1364.0" y="84.0" width="520.0" height="146.0" rx="4" fill="none" stroke="#f3ad72" stroke-width="1.5" stroke-dasharray="7 5" stroke-opacity="0.85"/>
-      <text x="1378.0" y="104.0" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#c1c5db">References &amp; Clone-on-Write</text>
+      <text x="1378.0" y="104.0" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="13" font-weight="600" fill="#c1c5db">References &amp; Clone-on-Write</text>
     </g>
     <g id="grp-containers-group">
       <rect id="containers-group" x="1480.0" y="254.0" width="404.0" height="758.0" rx="4" fill="none" stroke="#f3ad72" stroke-width="1.5" stroke-dasharray="7 5" stroke-opacity="0.85"/>
@@ -47,7 +47,7 @@
     <g id="edge-ref-mut">
       <path class="rmccs-edge-line" d="M1382.0 168.0 L1557.0 168.0" fill="none" stroke="#ffcf39" stroke-width="1.85" stroke-linejoin="round" stroke-dasharray="5 4"/>
       <polygon points="1564.0,168.0 1555.0,172.4 1555.0,163.6" fill="#ffcf39"/>
-      <text x="1384.0" y="160.0" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="15" font-weight="600" fill="#ffcf39">&lt;mut&gt;<tspan class="rmccs-fn-ref" dx="4" dy="-5" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="11.5" font-weight="500" fill="#c1c5db">(†1)</tspan></text>
+      <text x="1384.0" y="160.0" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="15" font-weight="600" fill="#ffcf39">&lt;mut&gt;<tspan class="rmccs-fn-ref" dx="4" dy="-5" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="11.5" font-weight="500" fill="#c1c5db">(†1)</tspan></text>
     </g>
     <g id="edge-ref-cow">
       <path class="rmccs-edge-line" d="M1382.0 204.0 L1557.0 204.0" fill="none" stroke="#8ebdff" stroke-width="1.85" stroke-linejoin="round" stroke-dasharray="5 4"/>
@@ -142,7 +142,7 @@
     <g id="edge-multi-own-unique">
       <path class="rmccs-edge-line" d="M376.0 787.0 L376.0 738.0 L869.0 738.0" fill="none" stroke="#c1c5db" stroke-width="1.85" stroke-linejoin="round"/>
       <polygon points="876.0,738.0 867.0,742.4 867.0,733.6" fill="#c1c5db"/>
-      <text x="392.0" y="728.0" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="15" font-weight="600" fill="#c1c5db">&lt;unique: static/scope&gt;<tspan class="rmccs-fn-ref" dx="4" dy="-5" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="11.5" font-weight="500" fill="#c1c5db">(†4)</tspan></text>
+      <text x="392.0" y="728.0" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="15" font-weight="600" fill="#c1c5db">&lt;unique: static/scope&gt;<tspan class="rmccs-fn-ref" dx="4" dy="-5" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="11.5" font-weight="500" fill="#c1c5db">(†4)</tspan></text>
     </g>
     <g id="edge-multi-own-shared">
       <path class="rmccs-edge-line" d="M376.0 833.0 L376.0 848.0 L589.0 848.0" fill="none" stroke="#f3ad72" stroke-width="1.85" stroke-linejoin="round"/>
@@ -198,47 +198,47 @@
   <g id="nodes">
     <g id="node-threads">
       <rect x="36.0" y="619.0" width="136.0" height="46.0" rx="3" fill="#10172c" stroke="#acdf86" stroke-width="1.8"/>
-      <text x="104.0" y="648.5" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="18" font-weight="600" fill="#fff6e7">Threads</text>
+      <text x="104.0" y="648.5" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="18" font-weight="600" fill="#fff6e7">Threads</text>
     </g>
     <g id="node-single-ownership">
       <rect x="292.0" y="404.0" width="168.0" height="46.0" rx="3" fill="#10172c" stroke="#f3ad72" stroke-width="1.8"/>
-      <text x="376.0" y="433.5" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="18" font-weight="600" fill="#fff6e7">Ownership</text>
+      <text x="376.0" y="433.5" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="18" font-weight="600" fill="#fff6e7">Ownership</text>
     </g>
     <g id="node-allocate">
       <rect x="596.0" y="341.0" width="168.0" height="46.0" rx="3" fill="#10172c" stroke="#f3ad72" stroke-width="1.8"/>
-      <text x="680.0" y="370.5" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="18" font-weight="600" fill="#fff6e7">Allocate</text>
+      <text x="680.0" y="370.5" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="18" font-weight="600" fill="#fff6e7">Allocate</text>
     </g>
     <g id="node-interior-mutability">
       <rect x="876.0" y="258.0" width="192.0" height="44.0" rx="3" fill="#10172c" stroke="#ffcf39" stroke-width="1.8"/>
-      <text x="972.0" y="286.5" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="18" font-weight="600" fill="#fff6e7">Interior-mut</text>
+      <text x="972.0" y="286.5" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="18" font-weight="600" fill="#fff6e7">Interior-mut</text>
     </g>
     <g id="node-single-unique-access">
       <rect x="1096.0" y="342.0" width="176.0" height="44.0" rx="3" fill="#10172c" stroke="#8ebdff" stroke-width="1.8"/>
-      <text x="1184.0" y="370.5" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="18" font-weight="600" fill="#fff6e7">Type / Init</text>
+      <text x="1184.0" y="370.5" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="18" font-weight="600" fill="#fff6e7">Type / Init</text>
     </g>
     <g id="node-single-shared-mutable">
       <rect x="596.0" y="467.0" width="168.0" height="46.0" rx="3" fill="#10172c" stroke="#ffcf39" stroke-width="1.8"/>
-      <text x="680.0" y="496.5" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="18" font-weight="600" fill="#fff6e7">Mutable</text>
+      <text x="680.0" y="496.5" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="18" font-weight="600" fill="#fff6e7">Mutable</text>
     </g>
     <g id="node-single-shared-access">
       <rect x="1096.0" y="552.0" width="176.0" height="44.0" rx="3" fill="#10172c" stroke="#8ebdff" stroke-width="1.8"/>
-      <text x="1184.0" y="580.5" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="18" font-weight="600" fill="#fff6e7">Type / Init</text>
+      <text x="1184.0" y="580.5" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="18" font-weight="600" fill="#fff6e7">Type / Init</text>
     </g>
     <g id="node-multi-ownership">
       <rect x="292.0" y="787.0" width="168.0" height="46.0" rx="3" fill="#10172c" stroke="#f3ad72" stroke-width="1.8"/>
-      <text x="376.0" y="816.5" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="18" font-weight="600" fill="#fff6e7">Ownership</text>
+      <text x="376.0" y="816.5" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="18" font-weight="600" fill="#fff6e7">Ownership</text>
     </g>
     <g id="node-multi-unique-rw">
       <rect x="876.0" y="716.0" width="192.0" height="44.0" rx="3" fill="#10172c" stroke="#ff909f" stroke-width="1.8"/>
-      <text x="972.0" y="744.5" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="18" font-weight="600" fill="#fff6e7">R/W</text>
+      <text x="972.0" y="744.5" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="18" font-weight="600" fill="#fff6e7">R/W</text>
     </g>
     <g id="node-multi-shared-mutable">
       <rect x="596.0" y="825.0" width="168.0" height="46.0" rx="3" fill="#10172c" stroke="#ffcf39" stroke-width="1.8"/>
-      <text x="680.0" y="854.5" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="18" font-weight="600" fill="#fff6e7">Mutable</text>
+      <text x="680.0" y="854.5" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="18" font-weight="600" fill="#fff6e7">Mutable</text>
     </g>
     <g id="node-multi-shared-rw">
       <rect x="876.0" y="914.0" width="192.0" height="44.0" rx="3" fill="#10172c" stroke="#ff909f" stroke-width="1.8"/>
-      <text x="972.0" y="942.5" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="18" font-weight="600" fill="#fff6e7">R/W</text>
+      <text x="972.0" y="942.5" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="18" font-weight="600" fill="#fff6e7">R/W</text>
     </g>
   </g>
   <g id="containers">
@@ -246,55 +246,55 @@
       <text x="1574.0" y="138.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#f3ad72">&amp;T ≈ *const T</tspan></text>
     </g>
     <g id="cand-ref-mut">
-      <text x="1574.0" y="174.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#f3ad72">&amp;</tspan><tspan fill="#ffcf39">mut </tspan><tspan fill="#f3ad72">T ≈ *</tspan><tspan fill="#ffcf39">mut </tspan><tspan fill="#f3ad72">T</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†1)</tspan></text>
+      <text x="1574.0" y="174.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#f3ad72">&amp;</tspan><tspan fill="#ffcf39">mut </tspan><tspan fill="#f3ad72">T ≈ *</tspan><tspan fill="#ffcf39">mut </tspan><tspan fill="#f3ad72">T</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†1)</tspan></text>
     </g>
     <g id="cand-cow">
       <text x="1574.0" y="210.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#69dfed">Cow&lt;</tspan><tspan fill="#f3ad72">&apos;a, B</tspan><tspan fill="#69dfed">&gt;</tspan></text>
     </g>
     <g id="cand-stack-t">
-      <text x="1496.0" y="286.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#f3ad72">T</tspan><tspan fill="#c1c5db"> / </tspan><tspan fill="#c1c5db">let </tspan><tspan fill="#ffcf39">mut </tspan><tspan fill="#c1c5db">x: </tspan><tspan fill="#f3ad72">T</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†1)</tspan></text>
+      <text x="1496.0" y="286.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#f3ad72">T</tspan><tspan fill="#c1c5db"> / </tspan><tspan fill="#c1c5db">let </tspan><tspan fill="#ffcf39">mut </tspan><tspan fill="#c1c5db">x: </tspan><tspan fill="#f3ad72">T</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†1)</tspan></text>
     </g>
     <g id="cand-cell">
-      <text x="1496.0" y="328.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#69dfed">Cell&lt;</tspan><tspan fill="#f3ad72">T</tspan><tspan fill="#69dfed">&gt;</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†3)</tspan></text>
+      <text x="1496.0" y="328.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#69dfed">Cell&lt;</tspan><tspan fill="#f3ad72">T</tspan><tspan fill="#69dfed">&gt;</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†3)</tspan></text>
     </g>
     <g id="cand-refcell">
-      <text x="1496.0" y="370.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#69dfed">RefCell&lt;</tspan><tspan fill="#f3ad72">T</tspan><tspan fill="#69dfed">&gt;</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†3)</tspan></text>
+      <text x="1496.0" y="370.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#69dfed">RefCell&lt;</tspan><tspan fill="#f3ad72">T</tspan><tspan fill="#69dfed">&gt;</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†3)</tspan></text>
     </g>
     <g id="cand-once-lazy-cell">
-      <text x="1496.0" y="412.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#69dfed">OnceCell&lt;</tspan><tspan fill="#f3ad72">T</tspan><tspan fill="#69dfed">&gt;</tspan><tspan fill="#c1c5db"> / </tspan><tspan fill="#69dfed">LazyCell&lt;</tspan><tspan fill="#f3ad72">T</tspan><tspan fill="#69dfed">&gt;</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†4)</tspan></text>
+      <text x="1496.0" y="412.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#69dfed">OnceCell&lt;</tspan><tspan fill="#f3ad72">T</tspan><tspan fill="#69dfed">&gt;</tspan><tspan fill="#c1c5db"> / </tspan><tspan fill="#69dfed">LazyCell&lt;</tspan><tspan fill="#f3ad72">T</tspan><tspan fill="#69dfed">&gt;</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†4)</tspan></text>
     </g>
     <g id="cand-box">
-      <text x="1496.0" y="454.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#69dfed">Box&lt;</tspan><tspan fill="#f3ad72">T</tspan><tspan fill="#69dfed">&gt;</tspan><tspan dx="7" font-size="13.5" font-weight="500" fill="#c1c5db">(or mut)</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†1)</tspan></text>
+      <text x="1496.0" y="454.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#69dfed">Box&lt;</tspan><tspan fill="#f3ad72">T</tspan><tspan fill="#69dfed">&gt;</tspan><tspan dx="7" font-size="13.5" font-weight="500" fill="#c1c5db">(or mut)</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†1)</tspan></text>
     </g>
     <g id="cand-rc">
-      <text x="1496.0" y="496.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#69dfed">Rc&lt;</tspan><tspan fill="#f3ad72">T</tspan><tspan fill="#69dfed">&gt;</tspan><tspan dx="7" font-size="13.5" font-weight="500" fill="#c1c5db">(+ rc::Weak&lt;T&gt;)</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†3)</tspan></text>
+      <text x="1496.0" y="496.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#69dfed">Rc&lt;</tspan><tspan fill="#f3ad72">T</tspan><tspan fill="#69dfed">&gt;</tspan><tspan dx="7" font-size="13.5" font-weight="500" fill="#c1c5db">(+ rc::Weak&lt;T&gt;)</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†3)</tspan></text>
     </g>
     <g id="cand-rc-cell">
-      <text x="1496.0" y="538.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#69dfed">Rc&lt;Cell&lt;</tspan><tspan fill="#f3ad72">T</tspan><tspan fill="#69dfed">&gt;&gt;</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†3)</tspan></text>
+      <text x="1496.0" y="538.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#69dfed">Rc&lt;Cell&lt;</tspan><tspan fill="#f3ad72">T</tspan><tspan fill="#69dfed">&gt;&gt;</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†3)</tspan></text>
     </g>
     <g id="cand-rc-refcell">
-      <text x="1496.0" y="580.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#69dfed">Rc&lt;RefCell&lt;</tspan><tspan fill="#f3ad72">T</tspan><tspan fill="#69dfed">&gt;&gt;</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†3)</tspan></text>
+      <text x="1496.0" y="580.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#69dfed">Rc&lt;RefCell&lt;</tspan><tspan fill="#f3ad72">T</tspan><tspan fill="#69dfed">&gt;&gt;</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†3)</tspan></text>
     </g>
     <g id="cand-rc-oncecell">
-      <text x="1496.0" y="622.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#69dfed">Rc&lt;OnceCell&lt;</tspan><tspan fill="#f3ad72">T</tspan><tspan fill="#69dfed">&gt;&gt;</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†4)</tspan></text>
+      <text x="1496.0" y="622.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#69dfed">Rc&lt;OnceCell&lt;</tspan><tspan fill="#f3ad72">T</tspan><tspan fill="#69dfed">&gt;&gt;</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†4)</tspan></text>
     </g>
     <g id="cand-once-lazy-lock">
-      <text x="1496.0" y="678.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#69dfed">OnceLock&lt;</tspan><tspan fill="#f3ad72">T</tspan><tspan fill="#69dfed">&gt;</tspan><tspan fill="#c1c5db"> / </tspan><tspan fill="#69dfed">LazyLock&lt;</tspan><tspan fill="#f3ad72">T</tspan><tspan fill="#69dfed">&gt;</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†4)</tspan></text>
+      <text x="1496.0" y="678.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#69dfed">OnceLock&lt;</tspan><tspan fill="#f3ad72">T</tspan><tspan fill="#69dfed">&gt;</tspan><tspan fill="#c1c5db"> / </tspan><tspan fill="#69dfed">LazyLock&lt;</tspan><tspan fill="#f3ad72">T</tspan><tspan fill="#69dfed">&gt;</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†4)</tspan></text>
     </g>
     <g id="cand-atomic">
-      <text x="1496.0" y="722.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#ffcf39">Atomic</tspan><tspan fill="#f3ad72">*</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†2)</tspan></text>
+      <text x="1496.0" y="722.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#ffcf39">Atomic</tspan><tspan fill="#f3ad72">*</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†2)</tspan></text>
     </g>
     <g id="cand-mutex">
-      <text x="1496.0" y="766.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#acdf86">Mutex&lt;</tspan><tspan fill="#f3ad72">T</tspan><tspan fill="#acdf86">&gt;</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†4)</tspan></text>
+      <text x="1496.0" y="766.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#acdf86">Mutex&lt;</tspan><tspan fill="#f3ad72">T</tspan><tspan fill="#acdf86">&gt;</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†4)</tspan></text>
     </g>
     <g id="cand-rwlock">
-      <text x="1496.0" y="810.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#acdf86">RwLock&lt;</tspan><tspan fill="#f3ad72">T</tspan><tspan fill="#acdf86">&gt;</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†4)</tspan></text>
+      <text x="1496.0" y="810.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#acdf86">RwLock&lt;</tspan><tspan fill="#f3ad72">T</tspan><tspan fill="#acdf86">&gt;</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†4)</tspan></text>
     </g>
     <g id="cand-arc">
-      <text x="1496.0" y="854.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#69dfed">Arc&lt;</tspan><tspan fill="#f3ad72">T</tspan><tspan fill="#69dfed">&gt;</tspan><tspan dx="7" font-size="13.5" font-weight="500" fill="#c1c5db">(+ sync::Weak&lt;T&gt;)</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†3)</tspan></text>
+      <text x="1496.0" y="854.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#69dfed">Arc&lt;</tspan><tspan fill="#f3ad72">T</tspan><tspan fill="#69dfed">&gt;</tspan><tspan dx="7" font-size="13.5" font-weight="500" fill="#c1c5db">(+ sync::Weak&lt;T&gt;)</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†3)</tspan></text>
     </g>
     <g id="cand-arc-atomic">
-      <text x="1496.0" y="898.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#69dfed">Arc&lt;</tspan><tspan fill="#ffcf39">Atomic</tspan><tspan fill="#f3ad72">*</tspan><tspan fill="#69dfed">&gt;</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†2)</tspan></text>
+      <text x="1496.0" y="898.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#69dfed">Arc&lt;</tspan><tspan fill="#ffcf39">Atomic</tspan><tspan fill="#f3ad72">*</tspan><tspan fill="#69dfed">&gt;</tspan><tspan dx="5" dy="-6" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="12" font-weight="500" fill="#c1c5db">(†2)</tspan></text>
     </g>
     <g id="cand-arc-mutex">
       <text x="1496.0" y="942.5" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="18.5" font-weight="600"><tspan fill="#69dfed">Arc&lt;</tspan><tspan fill="#acdf86">Mutex&lt;</tspan><tspan fill="#f3ad72">T</tspan><tspan fill="#acdf86">&gt;</tspan><tspan fill="#69dfed">&gt;</tspan></text>
@@ -304,7 +304,7 @@
     </g>
   </g>
   <g id="footer">
-    <text x="36" y="1054" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic',sans-serif" font-size="13" fill="#c1c5db">Rust 1.100.1 Edition  ·  MIT License  ·  USAGI.NETWORK</text>
+    <text x="36" y="1054" font-family="system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif" font-size="13" fill="#c1c5db">Rust 1.100.1 Edition  ·  MIT License  ·  USAGI.NETWORK</text>
     <text x="1884" y="1054" text-anchor="end" font-family="ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="13" fill="#c1c5db">https://github.com/usagi/rust-memory-container-cs</text>
   </g>
 </svg>
