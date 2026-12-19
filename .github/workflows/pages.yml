@@ -28,7 +28,7 @@ jobs:
           targets: wasm32-unknown-unknown
       - uses: jetli/wasm-pack-action@v0.4.0
         with:
-          version: latest
+          version: 'v0.15.2'
       - name: Generate static SVGs and data.json
         run: cargo run --release -p rmccs-cli
       - name: Rasterize 1280x640 OGP social preview card (zero PNG in Git)
@@ -39,8 +39,8 @@ jobs:
           rm -f site/assets/ogp.svg
       - name: Build lazy-loaded export WASM & attach pkg license notices
         run: |
-          wasm-pack build --target web --release --no-pack crates/rmccs-wasm --out-dir ../../site/pkg
-          rm -f site/pkg/.gitignore
+          wasm-pack build --target web --release crates/rmccs-wasm --out-dir ../../site/pkg
+          rm -f site/pkg/.gitignore site/pkg/package.json site/pkg/README.md
           cp site/THIRD_PARTY_NOTICES.txt site/pkg/LICENSE
           {
             printf '/* @license MIT - Copyright (c) 2020-2026 USAGI.NETWORK / Usagi Ito & wasm-bindgen contributors. Full notices: ../licenses.html & ./LICENSE */\n'
