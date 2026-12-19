@@ -12,6 +12,7 @@ use crate::scene::{CANVAS_HEIGHT, CANVAS_WIDTH, DiagramScene};
 
 const FONT_MONO: &str = "ui-monospace,'Cascadia Code','JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace";
 const FONT_SANS: &str = "system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP','Noto Sans SC','Noto Sans TC','Malgun Gothic','DejaVu Sans',sans-serif";
+const PROJECT_MIT_LICENSE: &str = include_str!("../../../LICENSE");
 
 /// Escapes XML special characters (`&`, `<`, `>`, `"`, `'`).
 #[must_use]
@@ -85,6 +86,13 @@ fn render_svg_internal(scene: &DiagramScene, out_width: u32, out_height: u32, in
 	);
 	let _ = writeln!(svg, "  <title id=\"rmccs-svg-title\">{}</title>", xml_escape(scene.svg_title));
 	let _ = writeln!(svg, "  <desc id=\"rmccs-svg-desc\">{}</desc>", xml_escape(scene.svg_desc));
+	if !interactive {
+		let _ = writeln!(
+			svg,
+			"  <metadata id=\"rmccs-svg-license\">{}</metadata>",
+			xml_escape(PROJECT_MIT_LICENSE.trim())
+		);
+	}
 
 	// Full-bleed background surface (covers any letterbox/pillarbox margins cleanly; overridden to paper-white in @media print)
 	let bg_cls = if interactive { " class=\"rmccs-bg\"" } else { "" };

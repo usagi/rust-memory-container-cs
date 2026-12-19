@@ -27,7 +27,7 @@ jobs:
         run: cargo clippy --target wasm32-unknown-unknown -p rmccs-wasm -- -D warnings -D clippy::pedantic
       - name: Run unit tests (WCAG contrast, 9-lang parity, geometry & PPTX)
         run: cargo test --workspace
-      - name: Verify committed root SVGs are up to date
+      - name: Verify committed root SVGs and site/LICENSE are up to date
         run: |
           cargo run -p rmccs-cli
-          git diff --exit-code -- "*.svg"
+          git diff --exit-code -- "*.svg" site/LICENSE

@@ -45,6 +45,13 @@ fn generate_all(repo_root: &Path) -> Result<(), String> {
 	let data_path = site_assets.join("data.json");
 	fs::write(&data_path, data_json).map_err(|e| format!("failed to write `{}`: {e}", data_path.display()))?;
 
+	// Keep `site/LICENSE` synchronized with repository root `LICENSE` for GitHub Pages deployment
+	let root_license = fs::read_to_string(repo_root.join("LICENSE"))
+		.map_err(|e| format!("failed to read root `LICENSE`: {e}"))?
+		.replace("\r\n", "\n");
+	let site_license_path = repo_root.join("site").join("LICENSE");
+	fs::write(&site_license_path, root_license).map_err(|e| format!("failed to write `{}`: {e}", site_license_path.display()))?;
+
 	// 1280x640 (2:1) Annular Eclipse OGP vector source rasterized to `site/assets/ogp.png` during Pages CI
 	let ogp_svg = render_standalone_svg(&DiagramScene::build(Lang::En, ThemeId::AnnularEclipse), 1280, 640);
 	let ogp_svg_path = site_assets.join("ogp.svg");

@@ -1240,7 +1240,8 @@ async function handleExport() {
 
 	try {
 		const wasm = await ensureWasmModule();
-		const baseName = `rust-memory-container-cs-1.100.1-${snapLang}-${snapSlug}`;
+		const rustVer = state.appData?.version || "1.100.1";
+		const baseName = `rust-memory-container-cs-${rustVer}-${snapLang}-${snapSlug}`;
 
 		if (snapFormat === "svg") {
 			const svgText = wasm.export_standalone_svg(snapLang, snapTheme, snapW, snapH);
@@ -1520,6 +1521,10 @@ async function boot() {
 
 	if (dataResp.ok) {
 		state.appData = await dataResp.json();
+		const brandTag = document.querySelector(".brand-tag");
+		if (brandTag && state.appData.version) {
+			brandTag.textContent = state.appData.version;
+		}
 		state.containerMap.clear();
 		for (const c of state.appData.containers || []) {
 			state.containerMap.set(c.id, c);

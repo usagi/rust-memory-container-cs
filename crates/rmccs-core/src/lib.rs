@@ -159,4 +159,170 @@ mod tests {
 		assert!(validate_raster_dimensions(3840, 2160).is_ok());
 		assert!(validate_raster_dimensions(20_000, 20_000).is_err());
 	}
+
+	#[test]
+	fn standalone_svg_embeds_full_project_mit_license_in_metadata() {
+		let root_license = include_str!("../../../LICENSE").replace("\r\n", "\n");
+		let expected_escaped = xml_escape(root_license.trim());
+
+		let scene = DiagramScene::build(Lang::En, ThemeId::AnnularEclipse);
+		let standalone = render_standalone_svg(&scene, 1920, 1080);
+		assert!(
+			standalone.contains("<metadata id=\"rmccs-svg-license\">"),
+			"standalone SVG must include <metadata id=\"rmccs-svg-license\">"
+		);
+		assert!(
+			standalone.contains(&expected_escaped),
+			"standalone SVG <metadata> must embed verbatim root LICENSE text"
+		);
+
+		let interactive = render_interactive_svg(&scene);
+		assert!(
+			!interactive.contains("<metadata id=\"rmccs-svg-license\">"),
+			"inline interactive SVG should omit redundant <metadata> payload"
+		);
+	}
+
+	#[test]
+	fn deployed_site_license_artifacts_links_and_version_consistency() {
+		use std::{fs, path::Path};
+
+		let repo_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..");
+		let site_dir = repo_root.join("site");
+
+		let read_lf = |p: &Path| -> String {
+			fs::read_to_string(p)
+				.unwrap_or_else(|e| panic!("missing or unreadable `{}`: {e}", p.display()))
+				.replace("\r\n", "\n")
+		};
+
+		// 1. Root LICENSE and deployed site/LICENSE must match verbatim
+		let root_license = read_lf(&repo_root.join("LICENSE"));
+		let site_license = read_lf(&site_dir.join("LICENSE"));
+		assert_eq!(
+			site_license.trim(),
+			root_license.trim(),
+			"site/LICENSE must match root LICENSE verbatim"
+		);
+
+		// 2. site/UNUIT-LICENSE must preserve both current project notice and upstream UNUIT notice
+		let unuit_license = read_lf(&site_dir.join("UNUIT-LICENSE"));
+		assert!(
+			unuit_license.contains("Copyright (c) 2026 USAGI.NETWORK / Usagi Ito"),
+			"site/UNUIT-LICENSE must preserve existing USAGI.NETWORK / Usagi Ito notice"
+		);
+		assert!(
+			unuit_license.contains("Copyright (c) 2026 usagi / USAGI.NETWORK"),
+			"site/UNUIT-LICENSE must include upstream usagi / USAGI.NETWORK notice"
+		);
+		assert_eq!(
+			unuit_license.matches("Permission is hereby granted, free of charge").count(),
+			2,
+			"site/UNUIT-LICENSE must include full MIT permission text for both notices"
+		);
+
+		// 3. site/THIRD_PARTY_NOTICES.txt and site/licenses.html must cover every external Cargo.lock package,
+		//    Rust standard library, dlmalloc, LLVM exception, and Unicode-3.0
+		let notices_txt = read_lf(&site_dir.join("THIRD_PARTY_NOTICES.txt"));
+		let licenses_html = read_lf(&site_dir.join("licenses.html"));
+
+		for doc_name_and_body in [
+			("site/THIRD_PARTY_NOTICES.txt", &notices_txt),
+			("site/licenses.html", &licenses_html),
+		] {
+			let (label, body) = doc_name_and_body;
+			assert!(body.contains(root_license.trim()), "{label} must include full project LICENSE");
+			assert!(
+				body.contains("@primer/octicons 19.44.0") && body.contains("Copyright (c) 2026 GitHub Inc."),
+				"{label} must include @primer/octicons 19.44.0 MIT notice for mark-github-16"
+			);
+			assert!(
+				(body.contains("Copyright (c) <year> <copyright holders>")
+					|| body.contains("Copyright (c) &lt;year&gt; &lt;copyright holders&gt;"))
+					&& body.contains("reproduced verbatim"),
+				"{label} must preserve verbatim Rust MIT template and explain its upstream attribution mapping"
+			);
+			assert!(
+				body.contains("Apache License") && body.contains("Version 2.0, January 2004"),
+				"{label} must include full Apache-2.0 text alongside LLVM exception"
+			);
+			assert!(body.contains("UNICODE LICENSE V3"), "{label} must include Unicode-3.0 full text");
+			assert!(
+				body.contains("LLVM Exceptions to the Apache 2.0 License"),
+				"{label} must include LLVM exception notice for Rust compiler intrinsics"
+			);
+			assert!(body.contains("dlmalloc 0.2.14"), "{label} must document dlmalloc 0.2.14");
+		}
+
+		// Parse Cargo.lock and ensure every external registry crate (`name version`) is accounted for
+		let cargo_lock = read_lf(&repo_root.join("Cargo.lock"));
+		for block in cargo_lock.split("[[package]]").skip(1) {
+			if !block.contains("source = \"registry+") {
+				continue;
+			}
+			let name = block
+				.lines()
+				.find_map(|l| l.strip_prefix("name = \"")?.strip_suffix('"'))
+				.expect("package name in Cargo.lock");
+			let ver = block
+				.lines()
+				.find_map(|l| l.strip_prefix("version = \"")?.strip_suffix('"'))
+				.expect("package version in Cargo.lock");
+			let needle = format!("{name} {ver}");
+			assert!(
+				notices_txt.contains(&needle),
+				"Cargo.lock dependency `{needle}` is missing from site/THIRD_PARTY_NOTICES.txt"
+			);
+			assert!(
+				licenses_html.contains(&needle),
+				"Cargo.lock dependency `{needle}` is missing from site/licenses.html"
+			);
+		}
+	}
+
+	#[test]
+	fn deployed_site_links_and_version_consistency() {
+		use std::{fs, path::Path};
+
+		let site_dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..").join("site");
+		let read_lf = |p: &Path| -> String {
+			fs::read_to_string(p)
+				.unwrap_or_else(|e| panic!("missing or unreadable `{}`: {e}", p.display()))
+				.replace("\r\n", "\n")
+		};
+
+		let index_html = read_lf(&site_dir.join("index.html"));
+		let licenses_html = read_lf(&site_dir.join("licenses.html"));
+
+		assert!(
+			index_html.contains("href=\"./licenses.html\""),
+			"site/index.html must link to ./licenses.html"
+		);
+		assert!(index_html.contains("href=\"./LICENSE\""), "site/index.html must link to ./LICENSE");
+		for href in ["./", "./LICENSE", "./UNUIT-LICENSE", "./THIRD_PARTY_NOTICES.txt"] {
+			assert!(
+				licenses_html.contains(&format!("href=\"{href}\"")),
+				"site/licenses.html must link to {href}"
+			);
+		}
+
+		let expected_title = format!("Rust Memory Container Cheat-sheet (Rust {RUST_EDITION_VERSION})");
+		let expected_badge = format!("<span class=\"brand-tag\">{RUST_EDITION_VERSION}</span>");
+		assert!(
+			index_html.contains(&format!("<title>{expected_title}</title>")),
+			"site/index.html <title> drifted from RUST_EDITION_VERSION ({RUST_EDITION_VERSION})"
+		);
+		assert!(
+			index_html.contains(&format!("content=\"{expected_title}\"")),
+			"site/index.html OGP/Twitter title drifted from RUST_EDITION_VERSION ({RUST_EDITION_VERSION})"
+		);
+		assert!(
+			index_html.contains(&expected_badge),
+			"site/index.html .brand-tag drifted from RUST_EDITION_VERSION ({RUST_EDITION_VERSION})"
+		);
+		assert!(
+			licenses_html.contains(&expected_badge),
+			"site/licenses.html .brand-tag drifted from RUST_EDITION_VERSION ({RUST_EDITION_VERSION})"
+		);
+	}
 }

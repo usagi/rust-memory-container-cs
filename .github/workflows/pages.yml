@@ -37,10 +37,25 @@ jobs:
           sudo apt-get install -y --no-install-recommends librsvg2-bin fonts-dejavu-core fonts-liberation2
           rsvg-convert -w 1280 -h 640 site/assets/ogp.svg -o site/assets/ogp.png
           rm -f site/assets/ogp.svg
-      - name: Build lazy-loaded export WASM
+      - name: Build lazy-loaded export WASM & attach pkg license notices
         run: |
           wasm-pack build --target web --release --no-pack crates/rmccs-wasm --out-dir ../../site/pkg
           rm -f site/pkg/.gitignore
+          cp site/THIRD_PARTY_NOTICES.txt site/pkg/LICENSE
+          {
+            printf '/* @license MIT - Copyright (c) 2020-2026 USAGI.NETWORK / Usagi Ito & wasm-bindgen contributors. Full notices: ../licenses.html & ./LICENSE */\n'
+            cat site/pkg/rmccs_wasm.js
+          } > site/pkg/rmccs_wasm.js.tmp
+          mv site/pkg/rmccs_wasm.js.tmp site/pkg/rmccs_wasm.js
+      - name: Verify Pages license & notice artifacts before upload
+        run: |
+          cargo test --workspace
+          for f in site/LICENSE site/UNUIT-LICENSE site/licenses.html site/THIRD_PARTY_NOTICES.txt site/pkg/LICENSE; do
+            test -s "$f" || { echo "Missing or empty required Pages notice file: $f" >&2; exit 1; }
+          done
+          cmp -s LICENSE site/LICENSE || { echo "site/LICENSE drifted from root LICENSE" >&2; exit 1; }
+          cmp -s site/THIRD_PARTY_NOTICES.txt site/pkg/LICENSE || { echo "site/pkg/LICENSE drifted from site/THIRD_PARTY_NOTICES.txt" >&2; exit 1; }
+          grep -q '@license MIT' site/pkg/rmccs_wasm.js || { echo "Missing @license header in site/pkg/rmccs_wasm.js" >&2; exit 1; }
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
